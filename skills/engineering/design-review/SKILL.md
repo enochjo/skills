@@ -49,7 +49,7 @@ Issue the sub-agent call in the foreground and report what it returns.
 
 - Both diff commands and the commit list.
 - The path of `DESIGN_STANDARDS.md` from step 2, **plus the usability baseline from step 2** pasted in full (the sub-agent has no other access to it).
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented design standard: cite the standard (file + the rule); and (b) any baseline heuristic you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline heuristics are always judgement calls, and a documented repo standard overrides the baseline. Review the diff only; don't render pages. Skip anything tooling enforces."
+- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented design standard: cite the standard (file + the rule); and (b) any baseline heuristic you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline heuristics are always judgement calls, and a documented repo standard overrides the baseline. Review the diff only. Skip anything tooling enforces."
 
 ### 4. Report
 
