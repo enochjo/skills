@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's absolute path in every `poteto-agent` prompt.
 
+Use `subagent_type: "poteto-agent"` for any subagent you spawn directly. Skills you call set their own `subagent_type`. Respect it.
+
 In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose leaf SKILL.md you read this session.
 
 Read the leaf skill in full for any principle you apply. Each entry names when it applies. Each leaf is the **principle-<title>** skill, with the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its name.
