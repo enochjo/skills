@@ -4,7 +4,12 @@ This is a fork of [mattpocock/skills](https://github.com/mattpocock/skills). Eve
 
 ## `.claude-plugin/marketplace.json`
 
-- Marketplace `name` changed from `mattpocock` to `enochjo`, so the installed plugin shows as `mattpocock-skills@enochjo` and is never confused with Matt's original.
+- Marketplace `name` changed from `mattpocock` to `enochjo`, so the installed plugin is never confused with Matt's original.
+- Plugin entry `name` changed from `mattpocock-skills` to `myskills`, matching `plugin.json`.
+
+## `.claude-plugin/plugin.json`
+
+- Plugin `name` changed from `mattpocock-skills` to `myskills`, so skills are called as `myskills:<skill>` and the plugin installs as `myskills@enochjo`. `package.json`'s `name` stays `mattpocock-skills`, so changesets are untouched.
 
 ## `skills/principles/` (new bucket)
 
