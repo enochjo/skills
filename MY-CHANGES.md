@@ -37,5 +37,5 @@ This is a fork of [mattpocock/skills](https://github.com/mattpocock/skills). Eve
 
 ## `skills/engineering/design-review/` (new)
 
-- New skill, modelled on `code-review`: one **Design** axis run in a fresh sub-agent, judged against the repo's `DESIGN_STANDARDS.md` plus Nielsen's ten usability heuristics as a baseline. Step 1 is `code-review`'s, verbatim.
+- New skill, modelled on `code-review`: one **Design** axis run in a fresh sub-agent, judged against the repo's `DESIGN_STANDARDS.md` plus eight of Nielsen's ten usability heuristics as a baseline. Step 1 is `code-review`'s, verbatim.
 - Registered in `.claude-plugin/plugin.json`'s `skills` array and listed in `skills/engineering/README.md`. No entry in the top-level `README.md`, no docs page and no mention in `ask-matt`, to keep Matt's files untouched.

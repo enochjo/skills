@@ -25,7 +25,7 @@ Find `DESIGN_STANDARDS.md` in the repo. It's the yardstick: every rule it states
 
 If there is no `DESIGN_STANDARDS.md`, stop and tell the user. Don't review against standards nobody wrote down.
 
-On top of whatever the repo documents, the Design axis always carries the **usability baseline** below: Nielsen's ten usability heuristics, a fixed set that applies even when a repo documents little. Two rules bind it:
+On top of whatever the repo documents, the Design axis always carries the **usability baseline** below: eight of Nielsen's ten usability heuristics, a fixed set that applies even when a repo documents little. Two rules bind it:
 
 - **The repo overrides.** A documented repo standard always wins; where it endorses something the baseline would flag, suppress the heuristic.
 - **Always a judgement call.** Each heuristic is a labelled heuristic ("possible Recognition rather than recall"), never a hard violation. Like any standard here, skip anything tooling already enforces.
@@ -38,10 +38,8 @@ Each heuristic reads *what it is* → *how to fix*; match it against the diff:
 - **Consistency and standards**: the same thing looks or behaves differently in two places, or breaks the platform's convention. → make it match the existing pattern, or the platform's.
 - **Error prevention**: the UI lets the user walk into a mistake it could have stopped. → remove the error-prone path, or confirm before it.
 - **Recognition rather than recall**: the user has to remember something from another screen to act on this one. → put the option or the information in view.
-- **Flexibility and efficiency of use**: a frequent action costs the same steps every time, with no faster path. → add the shortcut, without putting it in a novice's way.
 - **Aesthetic and minimalist design**: an element on screen the user doesn't need, competing with the one they do. → cut it; if it must stay, quiet it.
 - **Help users recognize, diagnose, and recover from errors**: an error that's vague, technical, or a dead end. → say what went wrong in plain words and what to do next.
-- **Help and documentation**: the user needs help to finish the task and there's none in reach. → make the UI need less help, then put what's left where they'll need it.
 
 ### 3. Spawn the sub-agent
 
