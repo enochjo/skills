@@ -14,6 +14,8 @@ The tickets are not a list of steps. They are a **task graph** with blocking rel
 
 Delegate all hands-on work, including debugging, to subagents, each started with a fresh context window.
 
+Start every subagent you spawn directly in a step below as a `poteto-agent`, and put the absolute path of the `principles` skill's `SKILL.md` (`../../principles/principles/SKILL.md` from this skill's base directory) in its brief. Skills you call, such as `code-review`, set their own subagent type. Respect it.
+
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 
 **Implementer subagents** should be run in the background where possible for maximum concurrency.
