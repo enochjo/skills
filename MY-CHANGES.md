@@ -33,7 +33,8 @@ This is a fork of [mattpocock/skills](https://github.com/mattpocock/skills). Eve
 
 ## Version
 
-- `package.json`, `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` carry `1.3.3-enochjo.N` (currently `1.3.3-enochjo.4`) instead of Matt's version, so Claude Code sees a new version and downloads the added skills. On a sync from upstream, keep a version above Matt's and bump the `enochjo.N` suffix.
+- `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` carry no `version` field. Claude Code then uses the git commit SHA as the version, so every merge to `main` is an update and no version bump is needed. On a sync from upstream, delete any `version` field Matt's manifests bring back, or installs pin to it and stop updating.
+- `package.json` still carries `1.3.3-enochjo.4`; Claude Code doesn't read it.
 
 ## `skills/engineering/design-review/` (new)
 
