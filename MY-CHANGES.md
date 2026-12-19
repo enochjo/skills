@@ -8,12 +8,24 @@ This is a fork of [mattpocock/skills](https://github.com/mattpocock/skills). Eve
 
 ## `skills/principles/` (new bucket)
 
-- Principle skills copied from [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT, Lauren Tan) at cursor/plugins commit `aa9d1df`: `principle-laziness-protocol`, `principle-foundational-thinking`, `principle-redesign-from-first-principles`, `principle-attack-the-premise`, `principle-subtract-before-you-add`.
-- Three more from the same commit: `principle-guard-the-context-window`, `principle-never-block-on-the-human`, `principle-encode-lessons-in-structure`.
-- Each has its `disable-model-invocation: true` line removed, so agents can load it on their own. Nothing else in the files is changed.
-- Registered in `.claude-plugin/plugin.json`'s `skills` array. They have no entry in the top-level `README.md`, no docs page and no mention in `ask-matt`, to keep Matt's files untouched.
-- To refresh from pstack: re-copy each `SKILL.md` and remove that one line.
+- All 24 `principle-*` skills copied verbatim from [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT, Lauren Tan) at cursor/plugins commit `aa9d1df`, `disable-model-invocation: true` included. Agents reach them only through the `principles` index, as in pstack.
+- `principles`: new. Its body is the Principles section of pstack's `poteto-mode/SKILL.md` at the same commit, verbatim, plus two sentences from that file: the `../<name>/SKILL.md` location line the rule to name each principle that shaped a decision and cite only those whose leaf was read, and the poteto-mode Subagents rule to spawn every direct subagent as a `poteto-agent` and respect the type set by called skills.
+- Registered in `.claude-plugin/plugin.json`'s `skills` array. No entry in the top-level `README.md`, no docs page and no mention in `ask-matt`, to keep Matt's files untouched.
+- Reading leaves by path departs from `.agents/invocation.md`, which wants Skill tool calls and forbids reaching a user-invoked skill. This is deliberate: it keeps poteto's method unchanged.
+- To refresh from pstack: re-copy each `principle-*/SKILL.md` and the Principles section of `poteto-mode/SKILL.md`. No edits are needed.
+
+## `agents/poteto-agent.md` (new)
+
+- Adapted from pstack's `agents/poteto-agent.md` at `aa9d1df`. It names `/principles` wherever pstack names `/poteto-mode`, reads `principles/SKILL.md` instead of `poteto-mode/SKILL.md`, searches `~/.claude/plugins/` instead of `~/.cursor/plugins/`, uses `model: opus` instead of the Cursor model slug, and drops `is_background` and the pointer to poteto-mode's Subagents section. Registered in `plugin.json` under `agents`.
+
+## `skills/engineering/implement-spec/SKILL.md`
+
+- One paragraph added after "Delegate all hands-on work": every subagent spawned directly in a step starts as a `poteto-agent` with the absolute path of `principles/SKILL.md` in its brief. Subagents of called skills, such as `code-review`, keep their own type.
+
+## `skills/engineering/implement/SKILL.md`
+
+- One line added: read `principles/SKILL.md` in full before starting.
 
 ## Version
 
-- `package.json`, `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` carry `1.3.3-enochjo.N` (currently `1.3.3-enochjo.2`) instead of Matt's version, so Claude Code sees a new version and downloads the added skills. On a sync from upstream, keep a version above Matt's and bump the `enochjo.N` suffix.
+- `package.json`, `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` carry `1.3.3-enochjo.N` (currently `1.3.3-enochjo.3`) instead of Matt's version, so Claude Code sees a new version and downloads the added skills. On a sync from upstream, keep a version above Matt's and bump the `enochjo.N` suffix.
