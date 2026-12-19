@@ -33,4 +33,9 @@ This is a fork of [mattpocock/skills](https://github.com/mattpocock/skills). Eve
 
 ## Version
 
-- `package.json`, `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` carry `1.3.3-enochjo.N` (currently `1.3.3-enochjo.3`) instead of Matt's version, so Claude Code sees a new version and downloads the added skills. On a sync from upstream, keep a version above Matt's and bump the `enochjo.N` suffix.
+- `package.json`, `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` carry `1.3.3-enochjo.N` (currently `1.3.3-enochjo.4`) instead of Matt's version, so Claude Code sees a new version and downloads the added skills. On a sync from upstream, keep a version above Matt's and bump the `enochjo.N` suffix.
+
+## `skills/engineering/design-review/` (new)
+
+- New skill, modelled on `code-review`: one **Design** axis run in a fresh sub-agent, judged against the repo's `DESIGN_STANDARDS.md` plus Nielsen's ten usability heuristics as a baseline. Step 1 is `code-review`'s, verbatim.
+- Registered in `.claude-plugin/plugin.json`'s `skills` array and listed in `skills/engineering/README.md`. No entry in the top-level `README.md`, no docs page and no mention in `ask-matt`, to keep Matt's files untouched.
