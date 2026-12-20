@@ -1,6 +1,6 @@
 ---
 name: principles
-description: "poteto's Principles index from pstack. Every poteto-agent reads it in full before any work."
+description: "Every poteto-agent reads it in full before any work."
 disable-model-invocation: true
 ---
 
