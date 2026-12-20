@@ -13,11 +13,11 @@ This is a fork of [mattpocock/skills](https://github.com/mattpocock/skills). Eve
 
 ## `skills/principles/` (new bucket)
 
-- All 24 `principle-*` skills copied verbatim from [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT, Lauren Tan) at cursor/plugins commit `aa9d1df`, `disable-model-invocation: true` included. Agents reach them only through the `principles` index, as in pstack.
+- All 24 `principle-*` skills copied verbatim from [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT, Lauren Tan) at cursor/plugins commit `aa9d1df`, with one change: the `disable-model-invocation: true` line is removed from each, so the model can invoke them directly as well as through the `principles` index.
 - `principles`: new. Its body is the Principles section of pstack's `poteto-mode/SKILL.md` at the same commit, verbatim, plus two sentences from that file: the `../<name>/SKILL.md` location line the rule to name each principle that shaped a decision and cite only those whose leaf was read, and the poteto-mode Subagents rule to spawn every direct subagent as a `poteto-agent` and respect the type set by called skills.
 - Registered in `.claude-plugin/plugin.json`'s `skills` array. No entry in the top-level `README.md`, no docs page and no mention in `ask-matt`, to keep Matt's files untouched.
 - Reading leaves by path departs from `.agents/invocation.md`, which wants Skill tool calls and forbids reaching a user-invoked skill. This is deliberate: it keeps poteto's method unchanged.
-- To refresh from pstack: re-copy each `principle-*/SKILL.md` and the Principles section of `poteto-mode/SKILL.md`. No edits are needed.
+- To refresh from pstack: re-copy each `principle-*/SKILL.md` and the Principles section of `poteto-mode/SKILL.md`, then delete the `disable-model-invocation: true` line from each `principle-*/SKILL.md`.
 
 ## `agents/poteto-agent.md` (new)
 
