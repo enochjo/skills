@@ -13,23 +13,10 @@ This is a fork of [mattpocock/skills](https://github.com/mattpocock/skills). Eve
 
 ## `skills/principles/` (new bucket)
 
-- All 24 `principle-*` skills copied verbatim from [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT, Lauren Tan) at cursor/plugins commit `aa9d1df`, with one change: the `disable-model-invocation: true` line is removed from each, so the model can invoke them directly as well as through the `principles` index.
-- `principles`: new. Its body is the Principles section of pstack's `poteto-mode/SKILL.md` at the same commit, verbatim, plus two sentences from that file: the `../<name>/SKILL.md` location line the rule to name each principle that shaped a decision and cite only those whose leaf was read, and the poteto-mode Subagents rule to spawn every direct subagent as a `poteto-agent` and respect the type set by called skills.
-- Registered in `.claude-plugin/plugin.json`'s `skills` array. No entry in the top-level `README.md`, no docs page and no mention in `ask-matt`, to keep Matt's files untouched.
-- Reading leaves by path departs from `.agents/invocation.md`, which wants Skill tool calls and forbids reaching a user-invoked skill. This is deliberate: it keeps poteto's method unchanged.
-- To refresh from pstack: re-copy each `principle-*/SKILL.md` and the Principles section of `poteto-mode/SKILL.md`, then delete the `disable-model-invocation: true` line from each `principle-*/SKILL.md`.
-
-## `agents/poteto-agent.md` (new)
-
-- Adapted from pstack's `agents/poteto-agent.md` at `aa9d1df`. It names `/principles` wherever pstack names `/poteto-mode`, reads `principles/SKILL.md` instead of `poteto-mode/SKILL.md`, searches `~/.claude/plugins/` instead of `~/.cursor/plugins/`, uses `model: opus` instead of the Cursor model slug, and drops `is_background` and the pointer to poteto-mode's Subagents section. Registered in `plugin.json` under `agents`.
-
-## `skills/engineering/implement-spec/SKILL.md`
-
-- One paragraph added after "Delegate all hands-on work": every subagent spawned directly in a step starts as a `poteto-agent` with the absolute path of `principles/SKILL.md` in its brief. Subagents of called skills, such as `code-review`, keep their own type.
-
-## `skills/engineering/implement/SKILL.md`
-
-- One line added: read `principles/SKILL.md` in full before starting.
+- Two `principle-*` skills copied verbatim from [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT, Lauren Tan) at cursor/plugins commit `aa9d1df`: `principle-redesign-from-first-principles` and `principle-subtract-before-you-add`. The only change is that the `disable-model-invocation: true` line is removed from each, so the model can invoke them.
+- Registered in `.claude-plugin/plugin.json`'s `skills` array. No entry in the top-level `README.md`, no docs page and no mention in `ask-matt` or any other skill of Matt's.
+- The rest of pstack isn't vendored. Install it on its own as `pstack@cursor-plugins` and run it with `/pstack:poteto-mode`.
+- To refresh from pstack: re-copy each `SKILL.md`, then delete its `disable-model-invocation: true` line.
 
 ## Version
 
